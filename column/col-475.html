@@ -606,6 +606,15 @@
         .gnav-in{padding:0 28px;}
         .mobile-menu{padding-left:28px;padding-right:28px;}
       }
+    
+      /* ---------- Mascot corner (trial) ---------- */
+      .mascot-corner{max-width:720px;margin:8px 0 0;background:var(--canvas);border-radius:24px;padding:22px 26px;display:flex;gap:22px;align-items:center;}
+      .mascot-corner img{width:118px;height:auto;flex:none;border-radius:16px;}
+      .mascot-corner .mascot-title{font-weight:700;font-size:15px;margin:0 0 8px;color:var(--ink);}
+      .mascot-corner p{font-size:15px;line-height:1.7;margin:0 0 6px;color:var(--ink);}
+      .mascot-corner p:last-child{margin-bottom:0;}
+      .mascot-corner .mascot-name{font-weight:700;}
+      @media(max-width:640px){.mascot-corner{flex-direction:column;text-align:left;align-items:flex-start;}.mascot-corner img{width:96px;}}
     </style>
   </head>
   <body>
@@ -664,6 +673,14 @@
 </p>
 
             <p>年賀状の宛名と連絡先は、家族があとで必要とする情報のひとつです。年末の区切りに、ノートの一覧を見直してみましょう。書き進め方に迷う方は、講習で一緒に書き進めることができます。講師は上田です。</p>
+          </div>
+          <div class="mascot-corner">
+            <img src="../images/mascot/nobita-dorami.webp" alt="看板犬ののびたとどらみ" />
+            <div>
+              <p class="mascot-title">看板犬のびた＆どらみのひとこと</p>
+              <p><span class="mascot-name">のびた</span>「年賀状のリスト、家族が見られる場所にあるといいね」</p>
+              <p><span class="mascot-name">どらみ</span>「住所が変わったら、そのときに直しておくと安心だよ」</p>
+            </div>
           </div>
           <div class="detail-cta">
             <a class="btn" href="../#contact">お問い合わせ</a>
