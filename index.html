@@ -669,7 +669,6 @@
 
         <section class="hero wrap">
           <h1>安心は、<br />点検から</h1>
-          <p class="sub">消防設備全般を中心に、以下の事業を展開しております。</p>
           <div class="cta-row">
             <a class="btn big" href="#mitsumori" data-route="mitsumori">見積もりを依頼する（無料）</a>
             <a class="arrow-link" href="#bousai" data-route="bousai">消防設備点検の流れ</a>
@@ -687,12 +686,12 @@
                   <span class="hc-tag">コラムより ― メンテナンス：業務用ランドリー</span>
                 </div>
                 <div class="hc-slide">
-                  <img src="assets/ohaka-removal-cropped.jpg" alt="墓石の撤去・改修作業の様子" loading="lazy" />
-                  <span class="hc-tag">コラムより ― お墓の見守り・清掃：墓石の撤去・改修作業</span>
+                  <img src="assets/col-fire-alarm-call-point.jpg" alt="火災発信機と表示灯" loading="lazy" />
+                  <span class="hc-tag">コラムより ― 防災：火災発信機</span>
                 </div>
                 <div class="hc-slide">
-                  <img src="assets/col-ending-note-pen.jpg" alt="明るい木の机に置かれたエンディングノートの冊子と万年筆" loading="lazy" />
-                  <span class="hc-tag">コラムより ― エンディングノート講習：ノートと万年筆</span>
+                  <img src="assets/col-delivery-box-lockers.jpg" alt="宅配ボックスの扉の接写" loading="lazy" />
+                  <span class="hc-tag">コラムより ― メンテナンス：宅配ボックス</span>
                 </div>
                 <div class="hc-slide">
                   <img src="assets/col-rooftop-fire-extinguisher-box.jpg" alt="屋上に設置された消火器の格納箱" loading="lazy" />
@@ -703,8 +702,8 @@
                   <span class="hc-tag">コラムより ― メンテナンス：太陽光パネル</span>
                 </div>
                 <div class="hc-slide">
-                  <img src="assets/ohaka-cleaning-cloth-cropped.jpg" alt="墓石を布で拭き清める様子" loading="lazy" />
-                  <span class="hc-tag">コラムより ― お墓の見守り・清掃：墓石の拭き清掃</span>
+                  <img src="assets/col-emergency-broadcast.jpg" alt="非常放送設備の操作部" loading="lazy" />
+                  <span class="hc-tag">コラムより ― 防災：非常放送設備</span>
                 </div>
                 <div class="hc-slide">
                   <img src="assets/col-pcs-cable-connections.jpg" alt="パワーコンディショナのケーブル接続部" loading="lazy" />
@@ -738,24 +737,6 @@
                   <h3>メンテナンス</h3>
                   <p>メーカー製品の保守・点検・検査を、現場で支えます。</p>
                   <span class="tile-more">対応領域を見る</span>
-                </span>
-              </a>
-
-              <a class="tile" href="#ohaka" data-route="ohaka">
-                <span class="tile-media"><img src="assets/grave.jpg" alt="青空の下の墓石とお供えの花" /></span>
-                <span class="tile-body">
-                  <h3>お墓の見守り・清掃</h3>
-                  <p>行けない日のお墓参りを、代わりに。</p>
-                  <span class="tile-more">概要を見る</span>
-                </span>
-              </a>
-
-              <a class="tile" href="#ending" data-route="ending">
-                <span class="tile-media"><img src="assets/ending-note.jpg" alt="木の机の上に置かれたエンディングノートと万年筆、眼鏡" /></span>
-                <span class="tile-body">
-                  <h3>エンディングノート講習</h3>
-                  <p>100回・累計1,500名が参加した、90分の講習。</p>
-                  <span class="tile-more">講習のご案内</span>
                 </span>
               </a>
 
@@ -25592,18 +25573,15 @@
     // ヒーロー写真のスライド（カルーセル）
     // 写真はコラムで使ったものだけから自動で入れ替える。風景写真は使わない。
     // ・風景写真（街並み・桜・橋・富士山・海岸・渓谷・公園・霊園の全景・屋上からの
-    //   眺めなど）はプールに入れない。出すのは4事業の設備・作業・墓石・ノートの
+    //   眺めなど）はプールに入れない。出すのは防災・メンテナンスの設備・作業の
     //   接写／現場写真のみとする（下の LANDSCAPE_PHOTOS でも二重に除外する）
+    // ・お墓・エンディングノート関連の写真はスライドに出さない
     // ・メインページ（トップのタイル等）で使っている写真はプールに入れない
-    // ・4つの事業（防災／メンテナンス／お墓の見守り・清掃／エンディングノート講習）が
-    //   偏らないよう各事業から選ぶ
+    // ・防災／メンテナンスが偏らないよう各事業から選ぶ
     // ・同じ写真は1回の表示で二度出さない（重複は除いて選ぶ）
     // ・顔が写っている写真、メーカー名や家名が読み取れる写真はプールに入れない
     // ・モザイク（ぼかし）処理が入った写真もプールに入れない。使うのは顔なしの
     //   写真か、トリミングで顔を外した写真のみとする
-    // ・エンディングノート講習は、タイルで使用中の ending-note.jpg とは別の
-    //   未使用・顔なし写真（col-ending-note-pen.jpg：明るい机上の冊子と万年筆、
-    //   眼鏡なし・別構図）をプールに入れて4事業をそろえる
     (function(){
       var track=document.getElementById('hcTrack');
       if(!track){ return; }
@@ -25642,11 +25620,7 @@
         {g:'maint',src:'assets/col-delivery-box-lockers.jpg',alt:'宅配ボックスの扉の接写',tag:'コラムより ― メンテナンス：宅配ボックス'},
         {g:'maint',src:'assets/col-solar-bolt-marking.jpg',alt:'太陽光設備のボルトのマーキング確認',tag:'コラムより ― メンテナンス：太陽光設備の点検'},
         {g:'maint',src:'assets/col-pcs-cable-connections.jpg',alt:'パワーコンディショナのケーブル接続部',tag:'コラムより ― メンテナンス：太陽光発電の接続部'},
-        {g:'maint',src:'assets/col-ev-outlet.jpg',alt:'EV充電用コンセントの内部',tag:'コラムより ― メンテナンス：EV充電設備'},
-        {g:'ohaka',src:'assets/ohaka-removal-cropped.jpg',alt:'墓石の撤去・改修作業の様子',tag:'コラムより ― お墓の見守り・清掃：墓石の撤去・改修作業'},
-        {g:'ohaka',src:'assets/ohaka-stone-aged.jpg',alt:'苔むした石塔',tag:'コラムより ― お墓の見守り・清掃：お墓の状態確認'},
-        {g:'ohaka',src:'assets/ohaka-cleaning-cloth-cropped.jpg',alt:'墓石を布で拭き清める様子',tag:'コラムより ― お墓の見守り・清掃：墓石の拭き清掃'},
-        {g:'ending',src:'assets/col-ending-note-pen.jpg',alt:'明るい木の机に置かれたエンディングノートの冊子と万年筆',tag:'コラムより ― エンディングノート講習：ノートと万年筆'}
+        {g:'maint',src:'assets/col-ev-outlet.jpg',alt:'EV充電用コンセントの内部',tag:'コラムより ― メンテナンス：EV充電設備'}
       ];
       function shuffled(arr){
         var a=arr.slice();
@@ -25660,17 +25634,17 @@
           used[p.src]=1;
           (groups[p.g]=groups[p.g]||[]).push(p);
         });
-        ['bousai','maint','ohaka','ending'].forEach(function(g){ if(groups[g]){ groups[g]=shuffled(groups[g]); } });
+        ['bousai','maint'].forEach(function(g){ if(groups[g]){ groups[g]=shuffled(groups[g]); } });
         var picked=[];
-        var rounds=[['bousai',2],['maint',3],['ohaka',2],['ending',1]];
+        var rounds=[['bousai',4],['maint',4]];
         rounds.forEach(function(r){
           var list=groups[r[0]]||[];
           for(var i=0;i<r[1] && list.length;i++){ picked.push(list.shift()); }
         });
-        var rest=shuffled([].concat(groups.bousai||[],groups.maint||[],groups.ohaka||[],groups.ending||[]));
+        var rest=shuffled([].concat(groups.bousai||[],groups.maint||[]));
         while(picked.length<8 && rest.length){ picked.push(rest.shift()); }
-        // 事業が続かないよう並べ替える（防災→メンテナンス→お墓→エンディング→…）
-        var order=['bousai','maint','ohaka','ending'];
+        // 事業が続かないよう並べ替える（防災→メンテナンス→防災→…）
+        var order=['bousai','maint'];
         var sorted=[], buckets={};
         picked.forEach(function(p){ (buckets[p.g]=buckets[p.g]||[]).push(p); });
         var guard=0;
