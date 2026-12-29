@@ -158,6 +158,11 @@
       .band.gray{background:var(--canvas);}
       .band.white{background:var(--paper);}
       @media(max-width:640px){.band{padding:72px 0;}}
+      /* 下書き 2026-12-29：事業概要とコラムはどちらもグレーの帯で続くため、
+         間の余白（上下110pxずつ＝計220px）が間延びして見える。接する側だけ詰める。 */
+      #services{padding-bottom:56px;}
+      #column-teaser{padding-top:56px;}
+      @media(max-width:640px){#services{padding-bottom:40px;}#column-teaser{padding-top:40px;}}
 
       /* ---------- Hero (TOP) ---------- */
       .hero{padding-top:96px;padding-bottom:96px;text-align:center;}
@@ -174,21 +179,6 @@
       .hero figure img{width:100%;height:min(56vh,520px);object-fit:cover;border-radius:28px;}
       .hero figcaption{font-size:12px;color:var(--mid);text-align:left;margin-top:12px;}
 
-      /* ---------- Hero carousel ---------- */
-      .hero-carousel{margin:0;position:relative;text-align:left;}
-      .hc-viewport{position:relative;overflow:hidden;border-radius:28px;}
-      .hc-track{display:flex;transition:transform .65s cubic-bezier(.22,.61,.36,1);}
-      .hc-slide{flex:0 0 100%;position:relative;}
-      .hc-slide img{width:100%;height:min(56vh,520px);object-fit:cover;border-radius:0;}
-      .hc-tag{position:absolute;left:20px;bottom:20px;background:rgba(29,29,31,.72);color:#fff;font-size:14px;line-height:1.3;padding:8px 16px;border-radius:999px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);}
-      .hc-btn{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:var(--ink);font-size:27px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 10px rgba(0,0,0,.18);z-index:2;padding:0 0 3px;}
-      .hc-btn:hover{background:#fff;}
-      .hc-prev{left:16px;}
-      .hc-next{right:16px;}
-      .hc-dots{display:flex;gap:8px;justify-content:center;margin-top:16px;}
-      .hc-dot{width:9px;height:9px;border-radius:50%;border:0;padding:0;background:var(--hairline);cursor:pointer;}
-      .hc-dot.active{background:var(--ink);}
-      @media(prefers-reduced-motion:reduce){.hc-track{transition:none;}}
 
       /* ---------- Section headers ---------- */
       .sec-head{font-family:var(--font-display);font-weight:600;font-size:32px;line-height:1.14;letter-spacing:.007em;margin:0 0 12px;}
@@ -640,9 +630,8 @@
           <a href="#column" data-route="column">コラム</a>
           <a href="#faq" data-route="faq">よくある質問</a>
           <a href="#about" data-route="about">会社概要</a>
-          <a href="#mitsumori" data-route="mitsumori" style="color:var(--blue);font-weight:700;">見積もり依頼</a>
         </nav>
-        <a class="nav-cta" href="#contact" data-route="contact">お問い合わせ</a>
+        <!-- 下書き 2026-12-29：問い合わせは一番下だけにするため、上部ヘッダーのお問い合わせを外す。 -->
         <button class="burger" id="burger" aria-label="メニューを開く" aria-expanded="false"><span></span><span></span></button>
       </div>
       <div class="mobile-menu" id="mobileMenu">
@@ -655,10 +644,8 @@
         <a href="#faq" data-route="faq">よくある質問</a>
         <a href="#about" data-route="about">会社概要</a>
         <a href="#privacy" data-route="privacy">プライバシーポリシー</a>
-        <a href="#mitsumori" data-route="mitsumori">見積もり依頼（消防設備点検）</a>
         <a href="#soudan" data-route="soudan">まずは相談（決めなくていい相談）</a>
         <a href="#partner" data-route="partner">協力会社様募集</a>
-        <a href="#contact" data-route="contact">お問い合わせ</a>
       </div>
     </header>
 
@@ -671,59 +658,27 @@
           <h1>安心は、<br />点検から</h1>
           <!-- 2026-12-15決定：トップでは防災・メンテナンスを前面にし、お墓・エンディングは小さく見せる。
                「消防設備全般を中心に、以下の事業を展開しております。」の一文と、事業概要のお墓／エンディングの
-               紹介タイル、スライドのお墓／エンディング写真は意図的に外している。コラム追加時に戻さないこと。
+               紹介タイル、トップ写真のお墓／エンディング写真は意図的に外している。コラム追加時に戻さないこと。
                一番上のナビリンク「お墓」「エンディングノート」は残す。 -->
+          <!-- 下書き 2026-12-29：問い合わせ系は一番下だけにするため、トップ上部の見積もりボタンも外す。 -->
           <div class="cta-row">
-            <a class="btn big" href="#mitsumori" data-route="mitsumori">見積もりを依頼する（無料）</a>
             <a class="arrow-link" href="#bousai" data-route="bousai">消防設備点検の流れ</a>
           </div>
-          <p style="font-size:14px;color:var(--mid);margin:0 auto 36px;max-width:560px;">用途・台数・時期を選ぶだけ。電話なしで、メール／LINEで完結します。</p>
-          <figure class="hero-carousel" id="heroCarousel" aria-label="事業に関連した写真のスライド">
-            <div class="hc-viewport">
-              <div class="hc-track" id="hcTrack">
-                <div class="hc-slide">
-                  <img src="assets/col-fire-extinguisher-box.jpg" alt="消火器の格納箱" />
-                  <span class="hc-tag">コラムより ― 防災：消火器の格納箱</span>
-                </div>
-                <div class="hc-slide">
-                  <img src="assets/col-laundry-maintenance.jpg" alt="業務用洗濯機の保守作業" loading="lazy" />
-                  <span class="hc-tag">コラムより ― メンテナンス：業務用ランドリー</span>
-                </div>
-                <div class="hc-slide">
-                  <img src="assets/col-fire-alarm-call-point.jpg" alt="火災発信機と表示灯" loading="lazy" />
-                  <span class="hc-tag">コラムより ― 防災：火災発信機</span>
-                </div>
-                <div class="hc-slide">
-                  <img src="assets/col-delivery-box-lockers.jpg" alt="宅配ボックスの扉の接写" loading="lazy" />
-                  <span class="hc-tag">コラムより ― メンテナンス：宅配ボックス</span>
-                </div>
-                <div class="hc-slide">
-                  <img src="assets/col-rooftop-fire-extinguisher-box.jpg" alt="屋上に設置された消火器の格納箱" loading="lazy" />
-                  <span class="hc-tag">コラムより ― 防災：屋上の消火器格納箱</span>
-                </div>
-                <div class="hc-slide">
-                  <img src="assets/col-powder-unit-solar-top.jpg" alt="太陽光パネルの表面" loading="lazy" />
-                  <span class="hc-tag">コラムより ― メンテナンス：太陽光パネル</span>
-                </div>
-                <div class="hc-slide">
-                  <img src="assets/col-emergency-broadcast.jpg" alt="非常放送設備の操作部" loading="lazy" />
-                  <span class="hc-tag">コラムより ― 防災：非常放送設備</span>
-                </div>
-                <div class="hc-slide">
-                  <img src="assets/col-pcs-cable-connections.jpg" alt="パワーコンディショナのケーブル接続部" loading="lazy" />
-                  <span class="hc-tag">コラムより ― メンテナンス：太陽光発電の接続部</span>
-                </div>
-              </div>
-              <button type="button" class="hc-btn hc-prev" id="hcPrev" aria-label="前の写真へ">‹</button>
-              <button type="button" class="hc-btn hc-next" id="hcNext" aria-label="次の写真へ">›</button>
-            </div>
-            <div class="hc-dots" id="hcDots" aria-label="スライドの選択"></div>
+          <!-- 下書き 2026-12-29：トップの写真はスライドをやめ、写りの良い1枚だけにする。
+               選んだ写真は assets/col-shokaki-soto-bako.jpg（屋外の消火器格納箱）。
+               理由：日本国内の現場写真で、赤い格納箱が鮮明に写り、古くささ・くたびれ感がなく、
+               1290x726と解像度も足りる。事業概要タイルの hero-fire.jpg と重ならない。
+               火災発信機（錆あり）・非常放送設備（黄ばみあり）は古く見えるため選ばなかった。
+               コラム追加時にスライドへ戻さないこと。 -->
+          <figure class="hero-photo">
+            <img src="assets/col-shokaki-soto-bako.jpg" alt="屋外に設置された消火器の格納箱" />
           </figure>
         </section>
 
         <section class="band gray" id="services">
           <div class="wrap">
             <h2 class="sec-head">事業概要</h2>
+            <!-- 下書き 2026-12-29：事業概要のメンテナンス枠を外す。メンテナンスページ自体と下部メニューは残す。 -->
 
             <div class="tile-grid">
               <a class="tile wide" href="#bousai" data-route="bousai">
@@ -735,15 +690,6 @@
                 </span>
               </a>
 
-              <a class="tile" href="#maintenance" data-route="maintenance">
-                <span class="tile-media"><img src="assets/delivery.jpg" alt="マンションに設置された宅配ボックス" /></span>
-                <span class="tile-body">
-                  <h3>メンテナンス</h3>
-                  <p>メーカー製品の保守・点検・検査を、現場で支えます。</p>
-                  <span class="tile-more">対応領域を見る</span>
-                </span>
-              </a>
-
               <a class="tile" href="#about" data-route="about">
                 <span class="tile-media"><img src="assets/about-office.jpg" alt="机と椅子が並ぶオフィスの室内" loading="lazy" /></span>
                 <span class="tile-body">
@@ -752,45 +698,23 @@
                   <span class="tile-more">会社情報を見る</span>
                 </span>
               </a>
+
+              <!-- 下書き 2026-12-29：会社概要の横の空きに対応エリア（防災）を並べる。防災ページの対応エリア欄へ飛ぶ（トップ下の対応エリア欄は重複のため削除）。 -->
+              <a class="tile" href="#bousai" data-route="bousai" data-target="bousai-area">
+                <span class="tile-media"><img src="assets/service-area-map.png" alt="対応エリアマップ。東京23区（濃い色）が防災事業の対応エリア。本社は東京都北区" loading="lazy" style="object-fit:contain;background:var(--paper);" /></span>
+                <span class="tile-body">
+                  <h3>対応エリア</h3>
+                  <p>防災は、東京都北区を拠点に東京23区内を中心に承ります。23区外も、交通費・出張費を加算することで対応可能です。</p>
+                  <span class="tile-more">対応エリアを見る</span>
+                </span>
+              </a>
             </div>
           </div>
         </section>
 
-        <section class="band white" style="padding-top:0;">
-          <div class="wrap">
-            <div class="intake-band">
-              <div>
-                <h3>選ぶだけで、<br />見積もり依頼が届く形に</h3>
-                <p>建物の用途・対象設備・台数・希望時期を選ぶだけで、見積もりに必要な情報がそろいます。対象は、継続的な定期点検をご希望の管理会社様・オーナー様が中心です。</p>
-                <a class="btn" href="#mitsumori" data-route="mitsumori">見積もり依頼フォームへ</a>
-                <p style="margin:14px 0 0;font-size:13px;">お見積もり無料 ／ 北区周辺が中心・東京23区内まで ／ 年間契約・定期点検が中心 ／ 土曜日対応可能</p>
-              </div>
-              <ol class="intake-steps">
-                <li><b>1. 選ぶ</b><span>法人・個人、建物の用途、依頼内容、希望時期、台数、対象設備</span></li>
-                <li><b>2. 送る</b><span>所在地（区）と連絡先を入力して送信。電話は不要です</span></li>
-                <li><b>3. 見積もりが届く</b><span>内容を確認し、3日以内にメールでご連絡します</span></li>
-              </ol>
-            </div>
-          </div>
-        </section>
+        <!-- 下書き 2026-12-29：事業概要のすぐ下の黒い見積もり依頼の帯を削除。問い合わせは一番下の「まずは、ご相談を」だけにする。 -->
 
-        <section class="band white" id="area">
-          <div class="wrap">
-            <h2 class="sec-head">対応エリア</h2>
-            <p class="sec-lede">防災は東京23区（濃い色）が中心です。</p>
-            <div class="area-grid">
-              <figure class="area-map">
-                <img src="assets/service-area-map.png" alt="対応エリアマップ。東京23区（濃い色）が防災事業の対応エリア。本社は東京都北区" width="1240" height="1080" />
-              </figure>
-              <dl class="kv" style="max-width:none;">
-                <div class="kv-row"><dt>防災</dt><dd>東京都北区を拠点に、消防設備点検・改修は23区内を中心に承ります。23区外も、交通費・出張費を加算することで対応可能です</dd></div>
-                <div class="kv-row"><dt>メーカー</dt><dd>メンテナンス事業は、東京23区に加えて東京都の多摩地域・埼玉県・神奈川県・千葉県で対応しています。対応範囲は、各メーカー様と取り決めたエリアです</dd></div>
-                <div class="kv-row"><dt>お墓</dt><dd>お墓の見守り・清掃は、東京都北区を中心に23区内の寺院墓地・霊園・共同墓地へ伺います。23区外の墓地については、ご相談ください</dd></div>
-                <div class="kv-row"><dt>講習</dt><dd>エンディングノート講習の開催と出張講習は23区内です。遠方への出張講習は、交通費の実費でご相談いただけます</dd></div>
-              </dl>
-            </div>
-          </div>
-        </section>
+        <!-- 下書き 2026-12-29：トップ下の対応エリア欄は、会社概要横の対応エリアタイルと重複するため削除。 -->
 
         <section class="band gray" id="column-teaser">
           <div class="wrap">
@@ -851,19 +775,7 @@
           </div>
           </div>
 
-          <div class="d-sec span2" style="margin-top:36px;">
-            <div class="intake-band">
-              <div>
-                <h3>見積もり依頼は、選ぶだけ</h3>
-                <p>用途・台数・時期・対象設備を選ぶだけで、見積もりに必要な情報がそろいます。お見積もりは、内容を確認のうえメールでご案内します。</p>
-                <a class="btn" href="#mitsumori" data-route="mitsumori">見積もり依頼フォームへ</a>
-              </div>
-              <ol class="intake-steps">
-                <li><b>所要時間の目安：約2分</b><span>分かる項目だけでも送信できます（台数・設備は「分からない」でも可）</span></li>
-                <li><b>電話なしで完結</b><span>ご連絡はメールまたは公式LINE。返信は3日以内にお送りします</span></li>
-              </ol>
-            </div>
-          </div>
+          <!-- 下書き 2026-12-29：防災ページ側の見積もり依頼の帯（見積もり依頼は、選ぶだけ）を削除。 -->
 
           <div class="d-sec">
             <h3>資格・体制</h3>
@@ -939,7 +851,7 @@
             <p class="fine-note" style="margin-top:4px;">見積もり依頼フォームから用途・台数・時期・対象設備をお送りください。詳細は現地確認後、3日以内にメールでお見積もりをご連絡します。</p>
           </div>
 
-          <div class="d-sec">
+          <div class="d-sec" id="bousai-area">
             <h3>対応エリア</h3>
             <dl class="kv">
               <div class="kv-row"><dt>防災事業</dt><dd>東京23区内が中心です。本社（東京都北区）から近いエリアでお伺いすることで、急な指摘事項や再点検にも素早く対応します</dd></div>
@@ -1302,6 +1214,14 @@
             </ol>
           </div>
 
+          <div class="d-sec span2">
+            <h3>対応エリア</h3>
+            <figure class="area-map">
+              <img src="assets/service-area-map.png" alt="対応エリアマップ。東京23区（濃い色）が中心。本社は東京都北区" width="1240" height="1080" loading="lazy" />
+            </figure>
+            <p class="fine-note">お墓の見守り・清掃は、東京都北区を中心に23区内の寺院墓地・霊園・共同墓地へ伺います。23区外の墓地については、ご相談ください。</p>
+          </div>
+
           <div class="d-sec">
             <h3>よくあるご質問</h3>
             <p class="d-lede faq-note">お墓の見守り・清掃に関するよくあるご質問は、<a href="#faq" data-route="faq" data-target="faq-ohaka">よくある質問ページの「お墓の見守り・清掃」欄</a>にまとめています。</p>
@@ -1423,6 +1343,14 @@
               <div class="kv-row"><dt>持ち物</dt><dd>筆記用具のみ（ノートは資料代に含まれます）</dd></div>
             </dl>
             <p class="fine-note">個人向けは、お申し込みが3名に満たない場合は開催を見送り、個別にご連絡します。</p>
+          </div>
+
+          <div class="d-sec span2">
+            <h3>開催エリア</h3>
+            <figure class="area-map">
+              <img src="assets/service-area-map.png" alt="開催エリアマップ。東京23区（濃い色）が中心。本社は東京都北区" width="1240" height="1080" loading="lazy" />
+            </figure>
+            <p class="fine-note">エンディングノート講習の開催と出張講習は23区内です。遠方への出張講習は、交通費の実費でご相談いただけます。</p>
           </div>
 
           <div class="d-sec">
@@ -27377,7 +27305,7 @@
         var ROUTES=['top','bousai','maintenance','ohaka','ending','about','contact','column','col-1','col-2','col-3','col-4','col-5','col-6','col-7','col-8','col-9','col-10','col-11','col-12','col-13','col-14','col-15','col-16','col-17','col-18','col-19','col-20','col-21','col-22','col-23','col-24','col-25','col-26','col-27','col-28','col-29','col-30','col-31','col-32','col-33','col-34','col-35','col-36','col-37','col-38','col-39','col-40','col-41','col-42','col-43','col-44','col-45','col-46','col-47','col-48','col-49','col-50','col-51','col-52','col-53','col-54','col-55','col-56','col-57','col-58','col-59','col-60','col-61','col-62','col-63','col-64','col-65','col-66','col-67','col-68','col-69','col-70','col-71','col-72','col-73','col-74','col-75','col-76','col-77','col-78','col-79','col-80','col-81','col-82','col-83','col-84','col-85','col-86','col-87','col-88','col-89','col-90','col-91','col-92','col-93','col-94','col-95','col-96','col-97','col-98','col-99','col-100','col-101','col-102','col-103','col-104','col-105','col-106','col-107','col-108','col-109','col-110','col-111','col-112','col-113','col-114','col-115','col-116','col-117','col-118','col-119','col-120','col-121','col-122','col-123','col-124','col-125','col-126','col-127','col-128','col-129','col-130','col-131','col-132','col-133','col-134','col-135','col-136','col-137','col-138','col-139','col-140','col-141','col-142','col-143','col-144','col-145','col-146','col-147','col-148','col-149','col-150','col-151','col-152','col-153','col-154','col-155','col-156','col-157','col-158','col-159','col-160','col-161','col-162','col-163','col-164','col-165','col-166','col-167','col-168','col-169','col-170','col-171','col-172','col-173','col-174','col-175','col-176','col-177','col-178','col-179','col-180','col-181','col-182','col-183','col-184','col-185','col-186','col-187','col-188','col-189','col-190','col-191','col-192','col-193','col-194','col-195','col-196','col-197','col-198','col-199','col-200','col-201','col-202','col-203','col-204','col-205','col-206','col-207','col-208','col-209','col-210','col-211','col-212','col-213','col-214','col-215','col-216','col-217','col-218','col-219','col-220','col-221','col-222','col-223','col-224','col-225','col-226','col-227','col-228','col-229','col-230','col-231','col-232','col-233','col-234','col-235','col-236','col-237','col-238','col-239','col-240','col-241','col-242','col-243','col-244','col-245','col-246','col-247','col-248','col-249','col-250','col-251','col-252','col-253','col-254','col-255','col-256','col-257','col-258','col-259','col-260','col-261','col-262','col-263','col-264','col-265','col-266','col-267','col-268','col-269','col-270','col-271','col-272','col-273','col-274','col-275','col-276','col-277','col-278','col-279','col-280','col-281','col-282','col-283','col-284','col-285','col-286','col-287','col-288','col-289','col-290','col-291','col-292','col-293','col-294','col-295','col-296','col-297','col-298','col-299','report','faq','privacy','mitsumori','soudan','partner'];
         function routeFromHash(){
           var h=(window.location.hash||'').replace('#','').replace('/','');
-          if(h==='services'||h===''){ return 'top'; }
+          if(h==='services'||h==='area'||h===''){ return 'top'; }
           return ROUTES.indexOf(h)>=0 ? h : 'top';
         }
         var TITLES={
@@ -27439,7 +27367,7 @@
           }
           if(route==='top'){
             var h=window.location.hash||'';
-            if(h==='#services'){
+            if(h==='#services'||h==='#area'){
               var s=document.getElementById(h.replace('#',''));
               if(s){ s.scrollIntoView(); }
             }
@@ -27912,140 +27840,6 @@
             });
         });
     });
-    </script>
-    <script>
-    // ヒーロー写真のスライド（カルーセル）
-    // 写真はコラムで使ったものだけから自動で入れ替える。風景写真は使わない。
-    // ・風景写真（街並み・桜・橋・富士山・海岸・渓谷・公園・霊園の全景・屋上からの
-    //   眺めなど）はプールに入れない。出すのは防災／メンテナンスの設備・作業の
-    //   接写／現場写真のみとする（下の LANDSCAPE_PHOTOS でも二重に除外する）
-    // ・メインページ（トップのタイル等）で使っている写真はプールに入れない
-    // ・2026-12-15決定により、トップのスライドは防災／メンテナンスのみ。
-    //   お墓・エンディングの写真はプールに入れない（コラム追加時に戻さないこと）。
-    //   選定は防災4枚＋メンテナンス4枚の計8枚とする
-    // ・同じ写真は1回の表示で二度出さない（重複は除いて選ぶ）
-    // ・顔が写っている写真、メーカー名や家名が読み取れる写真はプールに入れない
-    // ・モザイク（ぼかし）処理が入った写真もプールに入れない。使うのは顔なしの
-    //   写真か、トリミングで顔を外した写真のみとする
-    (function(){
-      var track=document.getElementById('hcTrack');
-      if(!track){ return; }
-      var MAIN_PAGE_PHOTOS={
-        'assets/hero-fire.jpg':1,'assets/delivery.jpg':1,'assets/grave.jpg':1,
-        'assets/grave-flowers.jpg':1,'assets/ending-note.jpg':1,'assets/ending-desk.jpg':1,'assets/tokyo.jpg':1,
-        'assets/service-area-map.png':1,'assets/logo.svg':1,'assets/seminar.jpg':1,
-        'assets/solar-inspection.jpg':1,'assets/maint-intercom.jpg':1,
-        'assets/maint-coffee.jpg':1,'assets/maint-denchu.jpg':1,'assets/maint-robot.png':1,
-        'assets/col-solar-rooftop-panels.jpg':1,'assets/col-indoor-hydrant.jpg':1,
-        'assets/col-solar-monitoring-sensor.jpg':1,'assets/col-laundry-dryers.jpg':1,
-        'assets/col-ev-charging-station.jpg':1,'assets/bousai-inspect-cropped.jpg':1
-      };
-      var LANDSCAPE_PHOTOS={
-        'assets/col-tokyo-cityscape.jpg':1,'assets/col-tokyo-office-towers.jpg':1,
-        'assets/col-tokyo-riverside.jpg':1,'assets/col-marunouchi-towers.jpg':1,
-        'assets/col-blue-sky-apartments.jpg':1,'assets/col-cherry-blossom.jpg':1,
-        'assets/col-cherry-tree.jpg':1,'assets/col-apricot-blossom.jpg':1,
-        'assets/col-autumn-maple.jpg':1,'assets/col-autumn-park.jpg':1,
-        'assets/col-night-bridge.jpg':1,'assets/col-night-waterfront.jpg':1,
-        'assets/col-mt-fuji.jpg':1,'assets/col-sea-sunset.jpg':1,
-        'assets/col-rocky-coast.jpg':1,'assets/col-mountain-stream.jpg':1,
-        'assets/col-sunlight-trees.jpg':1,'assets/col-altocumulus-clouds.jpg':1,
-        'assets/col-reflecting-pool.jpg':1,'assets/col-stone-plaza.jpg':1,
-        'assets/col-rooftop-view.jpg':1,'assets/col-rooftop-cubicle.jpg':1,
-        'assets/ohaka-cemetery-wide.jpg':1,'assets/ohaka-autumn-leaves.jpg':1,
-        'assets/col-fallen-leaves.jpg':1,'assets/tokyo.jpg':1
-      };
-      var POOL=[
-        {g:'bousai',src:'assets/col-fire-extinguisher-box.jpg',alt:'消火器の格納箱',tag:'コラムより ― 防災：消火器の格納箱'},
-        {g:'bousai',src:'assets/col-rooftop-fire-extinguisher-box.jpg',alt:'屋上に設置された消火器の格納箱',tag:'コラムより ― 防災：屋上の消火器格納箱'},
-        {g:'bousai',src:'assets/col-fire-alarm-call-point.jpg',alt:'火災発信機と表示灯',tag:'コラムより ― 防災：火災発信機'},
-        {g:'bousai',src:'assets/col-emergency-broadcast.jpg',alt:'非常放送設備の操作部',tag:'コラムより ― 防災：非常放送設備'},
-        {g:'maint',src:'assets/col-laundry-maintenance.jpg',alt:'業務用洗濯機の保守作業',tag:'コラムより ― メンテナンス：業務用ランドリー'},
-        {g:'maint',src:'assets/col-powder-unit-solar-top.jpg',alt:'太陽光パネルの表面',tag:'コラムより ― メンテナンス：太陽光パネル'},
-        {g:'maint',src:'assets/col-delivery-box-lockers.jpg',alt:'宅配ボックスの扉の接写',tag:'コラムより ― メンテナンス：宅配ボックス'},
-        {g:'maint',src:'assets/col-solar-bolt-marking.jpg',alt:'太陽光設備のボルトのマーキング確認',tag:'コラムより ― メンテナンス：太陽光設備の点検'},
-        {g:'maint',src:'assets/col-pcs-cable-connections.jpg',alt:'パワーコンディショナのケーブル接続部',tag:'コラムより ― メンテナンス：太陽光発電の接続部'},
-        {g:'maint',src:'assets/col-ev-outlet.jpg',alt:'EV充電用コンセントの内部',tag:'コラムより ― メンテナンス：EV充電設備'}
-      ];
-      function shuffled(arr){
-        var a=arr.slice();
-        for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; }
-        return a;
-      }
-      (function buildSlides(){
-        var used={}, groups={};
-        POOL.forEach(function(p){
-          if(MAIN_PAGE_PHOTOS[p.src] || LANDSCAPE_PHOTOS[p.src] || used[p.src]){ return; }
-          used[p.src]=1;
-          (groups[p.g]=groups[p.g]||[]).push(p);
-        });
-        ['bousai','maint'].forEach(function(g){ if(groups[g]){ groups[g]=shuffled(groups[g]); } });
-        var picked=[];
-        var rounds=[['bousai',4],['maint',4]];
-        rounds.forEach(function(r){
-          var list=groups[r[0]]||[];
-          for(var i=0;i<r[1] && list.length;i++){ picked.push(list.shift()); }
-        });
-        var rest=shuffled([].concat(groups.bousai||[],groups.maint||[]));
-        while(picked.length<8 && rest.length){ picked.push(rest.shift()); }
-        // 事業が続かないよう並べ替える（防災→メンテナンス→防災→メンテナンス→…）
-        var order=['bousai','maint'];
-        var sorted=[], buckets={};
-        picked.forEach(function(p){ (buckets[p.g]=buckets[p.g]||[]).push(p); });
-        var guard=0;
-        while(sorted.length<picked.length && guard<100){
-          guard++;
-          for(var k=0;k<order.length && sorted.length<picked.length;k++){
-            var b=buckets[order[k]];
-            if(b && b.length){ sorted.push(b.shift()); }
-          }
-        }
-        track.innerHTML='';
-        sorted.forEach(function(p,i){
-          var slide=document.createElement('div'); slide.className='hc-slide';
-          var img=document.createElement('img');
-          img.src=p.src; img.alt=p.alt;
-          if(i>0){ img.loading='lazy'; }
-          var tag=document.createElement('span'); tag.className='hc-tag'; tag.textContent=p.tag;
-          slide.appendChild(img); slide.appendChild(tag);
-          track.appendChild(slide);
-        });
-      })();
-      var slides=track.children.length;
-      var dotsWrap=document.getElementById('hcDots');
-      var idx=0, timer=null, dots=[];
-      function go(n){
-        idx=((n%slides)+slides)%slides;
-        track.style.transform='translateX('+(-idx*100)+'%)';
-        for(var i=0;i<slides;i++){ dots[i].classList.toggle('active', i===idx); }
-      }
-      function stop(){ if(timer){ clearInterval(timer); timer=null; } }
-      function start(){
-        stop();
-        if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches){ return; }
-        timer=setInterval(function(){ go(idx+1); }, 10000);
-      }
-      for(var i=0;i<slides;i++){
-        var d=document.createElement('button');
-        d.type='button'; d.className='hc-dot'; d.setAttribute('aria-label',(i+1)+'枚目の写真へ');
-        (function(n){ d.addEventListener('click', function(){ go(n); start(); }); })(i);
-        dotsWrap.appendChild(d); dots.push(d);
-      }
-      document.getElementById('hcPrev').addEventListener('click', function(){ go(idx-1); start(); });
-      document.getElementById('hcNext').addEventListener('click', function(){ go(idx+1); start(); });
-      var car=document.getElementById('heroCarousel');
-      car.addEventListener('mouseenter', stop);
-      car.addEventListener('mouseleave', start);
-      var sx=null;
-      car.addEventListener('touchstart', function(e){ sx=e.touches[0].clientX; stop(); }, {passive:true});
-      car.addEventListener('touchend', function(e){
-        if(sx===null){ return; }
-        var dx=e.changedTouches[0].clientX-sx;
-        if(Math.abs(dx)>40){ go(dx<0 ? idx+1 : idx-1); }
-        sx=null; start();
-      }, {passive:true});
-      go(0); start();
-    })();
     </script>
   </body>
 </html>
